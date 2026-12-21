@@ -22,3 +22,8 @@ Open `index.html` locally, or publish using GitHub Pages.
 
 ## Commercial model
 A possible introductory pilot price is shown for discussion only. No customers, payments, or revenue are represented as secured. Revenue depends on customer acquisition, reliable delivery, and support.
+
+## LeadLatch contact form
+The public homepage includes a business inquiry form connected to Web3Forms. The access key is intentionally embedded in the browser-side form; Web3Forms documents this key as safe for client-side use. The form sends business name, contact name, email, optional website, business type, and inquiry message to the configured inbox. A consent checkbox is required.
+
+The code has been committed, but a real email delivery has not yet been tested. Submit one clearly labeled test inquiry from the published site and confirm that the notification reaches the destination inbox. Check Spam/Junk if it does not appear. Do not use this contact form as a customer-client production service until a separate client-specific configuration and privacy review are completed.
