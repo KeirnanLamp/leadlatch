@@ -1,0 +1,41 @@
+name: Discover Athens home-service prospects
+
+on:
+  schedule:
+    - cron: "17 13 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prospect-discovery
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Discover public OpenStreetMap candidates
+        run: python scripts/discover_prospects.py
+
+      - name: Commit updated candidate snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add prospects/osm_candidates.json
+          if git diff --cached --quiet; then
+            echo "No prospect data changes."
+            exit 0
+          fi
+          git commit -m "Refresh Athens prospect discovery snapshot"
+          git push
