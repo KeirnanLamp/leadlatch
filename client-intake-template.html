@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Request a quote</title>
+<style>
+:root{--ink:#17251f;--muted:#63716a;--green:#176b4b;--line:#dfe6df;--paper:#f6f8f5}
+*{box-sizing:border-box}body{margin:0;padding:32px 16px;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:680px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px}
+h1{line-height:1.08;letter-spacing:-.04em}.muted{color:var(--muted)}form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:grid;gap:6px;font-size:.9rem}input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;font:inherit}
+.full{grid-column:1/-1}.button{background:var(--green);color:white;font-weight:700;padding:13px 18px;border:0;border-radius:10px;cursor:pointer}
+.status{padding:12px;border-radius:10px;background:#edf4e9}.small{font-size:.82rem;color:var(--muted)}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+@media(max-width:600px){form{grid-template-columns:1fr}.full{grid-column:auto}}
+</style>
+</head>
+<body><main>
+<p class="small" id="business-label">QUOTE REQUEST</p>
+<h1 id="heading">Tell us what you need.</h1>
+<p class="muted" id="intro">Share a few details and our team will follow up about your project.</p>
+<form id="lead-form">
+<input type="hidden" name="access_key" value="REPLACE_WITH_BUSINESS_WEB3FORMS_ACCESS_KEY">
+<input type="hidden" name="subject" value="New website quote request">
+<input type="hidden" name="from_name" value="Website quote request">
+<input type="hidden" name="redirect" value="">
+<div class="hp" aria-hidden="true"><label>Leave this field empty<input name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+<label>Full name<input name="name" autocomplete="name" required maxlength="100"></label>
+<label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+<label>Phone (optional)<input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+<label>ZIP code<input name="zip" inputmode="numeric" autocomplete="postal-code" required maxlength="12"></label>
+<label class="full">Service needed<select name="service" required><option value="">Choose a service</option><option>House cleaning</option><option>Deep cleaning</option><option>Move-in / move-out cleaning</option><option>Pressure washing</option><option>Driveway / sidewalk cleaning</option><option>House washing</option><option>Landscaping</option><option>Lawn maintenance</option><option>Other</option></select></label>
+<label class="full">Project details<textarea name="details" rows="4" required maxlength="2000" placeholder="What would you like us to know?"></textarea></label>
+<label class="full" style="display:flex;align-items:flex-start;gap:9px"><input type="checkbox" name="contact_consent" value="yes" required style="width:auto;margin-top:4px">I agree that this business may contact me about this request.</label>
+<button class="button full" type="submit">Send quote request</button>
+</form>
+<p class="small">Please don't include payment details or sensitive personal information. Submitting this form sends your details to the business using its configured form provider.</p>
+<div id="status" class="status" role="status" aria-live="polite" hidden></div>
+</main>
+<script>
+const form=document.querySelector('#lead-form'),statusBox=document.querySelector('#status');
+form.addEventListener('submit',async event=>{
+ event.preventDefault();
+ const key=form.elements.access_key.value.trim();
+ if(!key||key==='REPLACE_WITH_BUSINESS_WEB3FORMS_ACCESS_KEY'){
+  statusBox.hidden=false;statusBox.textContent='This form has not been configured by the business yet. Please contact the business directly.';return;
+ }
+ if(form.elements.botcheck.value)return;
+ const button=form.querySelector('button');button.disabled=true;button.textContent='Sending…';
+ try{
+  const response=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))});
+  const result=await response.json();
+  if(!response.ok||!result.success)throw new Error(result.message||'Submission failed.');
+  form.reset();statusBox.hidden=false;statusBox.textContent='Thank you. Your request was sent to the business. They will contact you if they need more information.';
+ }catch(error){statusBox.hidden=false;statusBox.textContent='We could not send your request. Please try again later or contact the business directly.';}
+ finally{button.disabled=false;button.textContent='Send quote request';}
+});
+</script></body></html>
