@@ -21,6 +21,6 @@ This repository contains a reusable static quote-request form at `client-intake-
 ## Important limitations
 - The business must control its own Web3Forms account and destination inbox. Do not share one access key among unrelated businesses.
 - The public access key is designed for client-side forms; it is not a password. Still, use spam protection and monitor submissions.
-- The provider's free plan currently lists up to 250 submissions/month and 1 recipient/form configuration limits; verify current terms before promising them to a client.
+- The provider's free plan currently lists unlimited forms and up to 250 submissions/month. Verify the current recipient limits and feature availability before promising a particular setup to a client. Autoresponders and webhooks are paid-plan features.
 - A static template is not a full CRM, appointment scheduler, AI receptionist, or guaranteed lead-generation service.
 - Add a client-specific privacy notice and confirm that its handling of inquiry data complies with applicable rules before collecting real customer information.
