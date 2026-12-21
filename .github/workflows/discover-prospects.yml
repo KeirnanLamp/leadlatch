@@ -1,6 +1,11 @@
 name: Discover Athens home-service prospects
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/discover_prospects.py"
+      - ".github/workflows/discover-prospects.yml"
   schedule:
     - cron: "17 13 * * 1"
   workflow_dispatch:
