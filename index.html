@@ -49,7 +49,29 @@ h1{font-size:clamp(2.6rem,6vw,4.7rem);line-height:.99;letter-spacing:-.065em;mar
 <section class="section"><div class="wrap cards"><div><div class="eyebrow">Pilot program</div><h2>Start with one simple workflow.</h2><p class="lead">We're looking for home-service businesses to test a tailored lead-intake setup. Scope and pricing are agreed before any production integration.</p></div>
 <div class="panel" style="grid-column:span 2"><div class="muted">Proposed introductory price</div><div class="price">$49 <small style="font-size:.9rem;color:#66736d;font-weight:500">/ month</small></div>
 <p class="muted">Illustrative pilot pricing only. A working delivery integration is not yet included.</p>
-<span class="btn" style="opacity:.65;cursor:not-allowed">Pilot requests opening soon</span><p class="disclaimer">The business inquiry inbox is not connected yet. Please do not submit real customer information through the demo.</p></div></div></section>
+<a class="btn" href="#contact">Contact LeadLatch</a><p class="disclaimer">Use the form below to ask about a pilot.</p></div></div></section>
+
+<section class="section" id="contact" style="background:white"><div class="wrap" style="max-width:760px">
+<div class="eyebrow">Get in touch</div><h2>Interested in a LeadLatch pilot?</h2>
+<p class="lead">Tell us a little about your business and what you want to improve. We'll review your message and follow up by email.</p>
+<div class="panel">
+<form id="leadlatch-contact" class="formgrid">
+<input type="hidden" name="access_key" value="afd4ff45-738b-4af4-adfc-86bad6924899">
+<input type="hidden" name="subject" value="New LeadLatch business inquiry">
+<input type="hidden" name="from_name" value="LeadLatch Website">
+<div class="hp" aria-hidden="true"><label>Leave this field empty<input name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+<label>Your name<input name="name" autocomplete="name" required maxlength="100" placeholder="Full name"></label>
+<label>Business name<input name="business_name" required maxlength="120" placeholder="Company name"></label>
+<label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@business.com"></label>
+<label>Website (optional)<input name="website" type="url" placeholder="https://"></label>
+<label class="wide">Business type<select name="business_type" required><option value="">Choose one</option><option>Pressure washing</option><option>Residential cleaning</option><option>Landscaping</option><option>Mobile detailing</option><option>HVAC</option><option>Other home service</option></select></label>
+<label class="wide">What are you looking for?<textarea name="message" rows="4" required maxlength="2000" placeholder="Tell us about your business and what you'd like LeadLatch to help with."></textarea></label>
+<label class="wide" style="display:flex;align-items:flex-start;gap:9px"><input type="checkbox" name="contact_consent" value="yes" required style="width:auto;margin-top:4px">I agree that LeadLatch may contact me by email about this inquiry.</label>
+<button class="btn wide" id="contact-submit" type="submit">Send inquiry</button>
+</form>
+<p class="disclaimer">Your details will be sent to LeadLatch through Web3Forms so we can respond to this inquiry. Please don't include passwords, payment details, or other sensitive information.</p>
+<div id="contact-result" class="note" role="status" aria-live="polite" hidden></div>
+</div></div></section>
 <section class="section" style="background:white"><div class="wrap"><div class="eyebrow">Transparent status</div><h2>A prototype, not a finished lead-delivery service.</h2>
 <p class="lead">This site demonstrates the intake experience only. It does not yet send leads to businesses, use an AI model, send texts, book appointments, or process payments. Those features require a backend, privacy safeguards, and explicit business-owner authorization.</p></div></section>
 </main>
@@ -66,5 +88,36 @@ document.querySelector('#request').addEventListener('submit',event=>{
  const safe=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
  result.innerHTML='<b>Demo request created</b><p>Service: '+safe(chosen)+'<br>Name: '+safe(data.name)+'<br>Email: '+safe(data.email)+'<br>ZIP: '+safe(data.zip)+'<br>Details: '+safe(data.details)+'</p><p>Local preview only. Nothing was sent.</p>';
  result.hidden=false;formWrap.hidden=true;
+});
+
+const contactForm = document.querySelector('#leadlatch-contact');
+const contactResult = document.querySelector('#contact-result');
+const contactButton = document.querySelector('#contact-submit');
+contactForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (contactForm.elements.botcheck.value) return;
+  contactButton.disabled = true;
+  contactButton.textContent = 'Sending…';
+  contactResult.hidden = false;
+  contactResult.textContent = 'Sending your inquiry…';
+  try {
+    const formData = Object.fromEntries(new FormData(contactForm));
+    const response = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(formData)
+    });
+    const result = await response.json();
+    if (!response.ok || result.success !== true) {
+      throw new Error(result.message || 'Submission could not be completed.');
+    }
+    contactForm.reset();
+    contactResult.textContent = 'Thanks — your inquiry was sent. We will follow up using the email address you provided.';
+  } catch (error) {
+    contactResult.textContent = 'We could not send your inquiry just now. Please try again later.';
+  } finally {
+    contactButton.disabled = false;
+    contactButton.textContent = 'Send inquiry';
+  }
 });
 </script></body></html>
