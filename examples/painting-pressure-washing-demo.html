@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painting & Exterior Cleaning Quote Intake — LeadLatch Demo</title>
+<style>
+:root{--ink:#17251f;--muted:#66736d;--paper:#f6f8f5;--green:#176b4b;--line:#dfe6df}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.wrap{width:min(720px,92vw);margin:40px auto}.top{font-weight:800;color:var(--green);letter-spacing:.04em}.panel{margin-top:18px;background:white;border:1px solid var(--line);border-radius:18px;padding:28px}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.04;letter-spacing:-.05em;margin:.3em 0}.muted,.small{color:var(--muted)}.small{font-size:.83rem}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:grid;gap:6px;font-size:.9rem}
+input,select,textarea{font:inherit;padding:11px;border:1px solid var(--line);border-radius:9px;width:100%}
+.full{grid-column:1/-1}.btn{background:var(--green);color:white;font-weight:750;border:0;border-radius:10px;padding:14px;cursor:pointer}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:13px;grid-column:1/-1}
+fieldset label{display:flex;align-items:center;gap:8px}fieldset input{width:auto}
+.notice{margin-top:18px;padding:14px;background:#edf4e9;border-radius:11px}
+.hint{background:#eef4ed;border-radius:10px;padding:12px;font-size:.88rem}
+[hidden]{display:none!important}
+@media(max-width:600px){form{grid-template-columns:1fr}.full,fieldset{grid-column:auto}}
+</style></head><body><main class="wrap">
+<div class="top">LEADLATCH · INTERACTIVE SAMPLE</div>
+<h1>Tell us about your painting or exterior-cleaning project.</h1>
+<p class="muted">A service-specific estimate intake concept for painting and pressure-washing companies. This is a demonstration only; it is not affiliated with a real contractor.</p>
+<div class="hint"><b>One form, different questions:</b> selecting a service reveals the job details that matter for that type of estimate.</div>
+<section class="panel"><form id="quote">
+<label>Full name<input name="name" required placeholder="Your name"></label>
+<label>Email<input name="email" type="email" required placeholder="you@example.com"></label>
+<label>ZIP code<input name="zip" required inputmode="numeric" placeholder="30601"></label>
+<label>Property type<select name="property" required><option value="">Choose one</option><option>Single-family home</option><option>Townhome / apartment</option><option>Commercial property</option><option>Other</option></select></label>
+<label class="full">What service do you need?<select name="service" id="service" required><option value="">Choose a service</option><option value="Interior painting">Interior painting</option><option value="Exterior painting">Exterior painting</option><option value="Deck or fence staining">Deck or fence staining</option><option value="Pressure washing">Pressure washing</option><option value="Lime washing">Lime washing</option><option value="Other">Other</option></select></label>
+<div id="interior" class="full" hidden><label>How many rooms or areas?<select name="rooms"><option>1 room</option><option>2–3 rooms</option><option>4–5 rooms</option><option>6+ rooms</option><option>Whole interior</option><option>Not sure</option></select></label></div>
+<div id="exterior" class="full" hidden><label>What needs painting?<select name="exterior_scope"><option>Entire exterior</option><option>Trim / shutters</option><option>Doors / porch</option><option>One or more sides</option><option>Not sure</option></select></label></div>
+<div id="stain" class="full" hidden><label>What needs staining?<select name="stain_scope"><option>Deck</option><option>Fence</option><option>Porch</option><option>Other wood surface</option></select></label></div>
+<div id="wash" class="full" hidden><fieldset><legend>Which surfaces need washing?</legend><label><input type="checkbox" name="surfaces" value="Driveway">Driveway</label><label><input type="checkbox" name="surfaces" value="Sidewalk">Sidewalk</label><label><input type="checkbox" name="surfaces" value="House exterior">House exterior</label><label><input type="checkbox" name="surfaces" value="Deck or patio">Deck or patio</label><label><input type="checkbox" name="surfaces" value="Commercial surface">Commercial surface</label></fieldset></div>
+<label class="full">Project details<textarea name="details" rows="4" placeholder="Describe the area, condition, approximate size, and any other useful details."></textarea></label>
+<label class="full">Preferred timing<select name="timing"><option>As soon as practical</option><option>Within 2–4 weeks</option><option>Within 1–3 months</option><option>Flexible / just comparing options</option></select></label>
+<button class="btn full" type="submit">Preview quote request</button>
+</form><div id="result" class="notice" hidden aria-live="polite"></div>
+<p class="small">Demo only. Do not enter real personal information. This form does not transmit or save submissions. A production version would be configured with the contractor's own inbox, privacy notice, and approved questions.</p></section>
+<p class="small"><a href="../index.html">← Back to LeadLatch</a> · <a href="https://github.com/KeirnanLamp/leadlatch">Public source code</a></p>
+</main>
+<script>
+const service=document.querySelector('#service');
+const sections={interior:document.querySelector('#interior'),exterior:document.querySelector('#exterior'),stain:document.querySelector('#stain'),wash:document.querySelector('#wash')};
+function reveal(){
+ Object.values(sections).forEach(x=>x.hidden=true);
+ if(service.value==='Interior painting')sections.interior.hidden=false;
+ if(service.value==='Exterior painting')sections.exterior.hidden=false;
+ if(service.value==='Deck or fence staining')sections.stain.hidden=false;
+ if(service.value==='Pressure washing')sections.wash.hidden=false;
+}
+service.addEventListener('change',reveal);
+document.querySelector('#quote').addEventListener('submit',e=>{
+ e.preventDefault();const fd=new FormData(e.target);const safe=v=>String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const surfaces=fd.getAll('surfaces');const details=[fd.get('rooms'),fd.get('exterior_scope'),fd.get('stain_scope'),surfaces.join(', ')].filter(Boolean).join(' · ');
+ const box=document.querySelector('#result');box.hidden=false;box.innerHTML='<b>Sample request ready</b><p>Service: '+safe(fd.get('service'))+'</p><p>Property: '+safe(fd.get('property'))+' · ZIP: '+safe(fd.get('zip'))+'</p><p>Job details: '+safe(details||fd.get('details'))+'</p><p>This is a preview only; nothing was sent.</p>';
+});
+</script></body></html>
