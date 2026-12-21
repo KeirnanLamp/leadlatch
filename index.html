@@ -26,7 +26,7 @@ h1{font-size:clamp(2.6rem,6vw,4.7rem);line-height:.99;letter-spacing:-.065em;mar
 @media(max-width:780px){.hero{grid-template-columns:1fr;padding-top:40px}.cards{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}}
 </style></head>
 <body>
-<header class="wrap nav"><div class="brand">Lead<span>Latch</span></div><a href="#demo">Try the demo ↓</a></header>
+<header class="wrap nav"><div class="brand">Lead<span>Latch</span></div><div style="display:flex;gap:20px;align-items:center"><a href="#demo">Try the demo ↓</a><a href="#contact" style="color:#176b4b;font-weight:750">Contact</a></div></header>
 <main>
 <section class="wrap hero">
 <div><div class="eyebrow">Lead intake for home-service businesses</div>
@@ -42,15 +42,6 @@ h1{font-size:clamp(2.6rem,6vw,4.7rem);line-height:.99;letter-spacing:-.065em;mar
 <label class="wide">What do you need done?<textarea name="details" rows="3" required placeholder="A few details about the project"></textarea></label>
 <button class="btn wide">Create demo request</button></form><p class="disclaimer">Demo only: details stay in your browser and are not transmitted or stored.</p></div><div id="result" class="note" hidden></div></div>
 </section>
-<section class="section" style="background:white"><div class="wrap"><div class="eyebrow">Why LeadLatch</div><h2>Collect useful details from the first interaction.</h2>
-<div class="cards"><div class="card"><b>Organize the basics</b><span class="muted">Service type, location, contact details, and project notes in one structured request.</span></div>
-<div class="card"><b>Reduce back-and-forth</b><span class="muted">Give customers a clear way to explain what they need before your team follows up.</span></div>
-<div class="card"><b>Keep promises realistic</b><span class="muted">No invented prices or availability. Your business confirms estimates and appointments.</span></div></div></div></section>
-<section class="section"><div class="wrap cards"><div><div class="eyebrow">Pilot program</div><h2>Start with one simple workflow.</h2><p class="lead">We're looking for home-service businesses to test a tailored lead-intake setup. Scope and pricing are agreed before any production integration.</p></div>
-<div class="panel" style="grid-column:span 2"><div class="muted">Proposed introductory price</div><div class="price">$49 <small style="font-size:.9rem;color:#66736d;font-weight:500">/ month</small></div>
-<p class="muted">Illustrative pilot pricing only. A working delivery integration is not yet included.</p>
-<a class="btn" href="#contact">Contact LeadLatch</a><p class="disclaimer">Use the form below to ask about a pilot.</p></div></div></section>
-
 <section class="section" id="contact" style="background:white"><div class="wrap" style="max-width:760px">
 <div class="eyebrow">Get in touch</div><h2>Interested in a LeadLatch pilot?</h2>
 <p class="lead">Tell us a little about your business and what you want to improve. We'll review your message and follow up by email.</p>
@@ -72,6 +63,17 @@ h1{font-size:clamp(2.6rem,6vw,4.7rem);line-height:.99;letter-spacing:-.065em;mar
 <p class="disclaimer">Your details will be sent to LeadLatch through Web3Forms so we can respond to this inquiry. Please don't include passwords, payment details, or other sensitive information.</p>
 <div id="contact-result" class="note" role="status" aria-live="polite" hidden></div>
 </div></div></section>
+
+<section class="section" style="background:white"><div class="wrap"><div class="eyebrow">Why LeadLatch</div><h2>Collect useful details from the first interaction.</h2>
+<div class="cards"><div class="card"><b>Organize the basics</b><span class="muted">Service type, location, contact details, and project notes in one structured request.</span></div>
+<div class="card"><b>Reduce back-and-forth</b><span class="muted">Give customers a clear way to explain what they need before your team follows up.</span></div>
+<div class="card"><b>Keep promises realistic</b><span class="muted">No invented prices or availability. Your business confirms estimates and appointments.</span></div></div></div></section>
+<section class="section"><div class="wrap cards"><div><div class="eyebrow">Pilot program</div><h2>Start with one simple workflow.</h2><p class="lead">We're looking for home-service businesses to test a tailored lead-intake setup. Scope and pricing are agreed before any production integration.</p></div>
+<div class="panel" style="grid-column:span 2"><div class="muted">Proposed introductory price</div><div class="price">$49 <small style="font-size:.9rem;color:#66736d;font-weight:500">/ month</small></div>
+<p class="muted">Illustrative pilot pricing only. A working delivery integration is not yet included.</p>
+<a class="btn" href="#contact">Contact LeadLatch</a><p class="disclaimer">Use the form below to ask about a pilot.</p></div></div></section>
+
+
 <section class="section" style="background:white"><div class="wrap"><div class="eyebrow">Transparent status</div><h2>A prototype, not a finished lead-delivery service.</h2>
 <p class="lead">This site demonstrates the intake experience only. It does not yet send leads to businesses, use an AI model, send texts, book appointments, or process payments. Those features require a backend, privacy safeguards, and explicit business-owner authorization.</p></div></section>
 </main>
