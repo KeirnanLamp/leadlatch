@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Landscaping Quote Intake — LeadLatch Demo</title>
+<style>
+:root{--ink:#17251f;--muted:#66736d;--paper:#f6f8f5;--green:#176b4b;--line:#dfe6df}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.wrap{width:min(720px,92vw);margin:40px auto}.top{font-weight:800;color:var(--green);letter-spacing:.04em}.panel{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.04;letter-spacing:-.05em;margin:.3em 0}.muted,.small{color:var(--muted)}.small{font-size:.83rem}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:grid;gap:6px;font-size:.9rem}input,select,textarea{font:inherit;padding:11px;border:1px solid var(--line);border-radius:9px;width:100%}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:13px;grid-column:1/-1}legend{font-weight:700;padding:0 5px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}.choices label{display:flex;align-items:center;gap:8px}.choices input{width:auto}
+.full{grid-column:1/-1}.btn{background:var(--green);color:#fff;font-weight:750;border:0;border-radius:10px;padding:14px;cursor:pointer}
+.notice{margin-top:18px;padding:14px;background:#edf4e9;border-radius:11px}.banner{background:#eef4ed;border-radius:10px;padding:12px;font-size:.88rem}
+@media(max-width:600px){form{grid-template-columns:1fr}.full,fieldset{grid-column:auto}.choices{grid-template-columns:1fr}}
+</style></head><body><main class="wrap">
+<div class="top">LEADLATCH · INTERACTIVE SAMPLE</div>
+<h1>Get a landscaping estimate.</h1>
+<p class="muted">A service-specific intake experience for lawn maintenance and landscaping companies. This is a concept demo, not an actual business, and it is not connected to a contractor.</p>
+<div class="banner"><b>Why this is useful:</b> customers select the type of work first, so the business receives more context than a blank “message” box.</div>
+<section class="panel"><form id="quote">
+<label>Full name<input name="name" required placeholder="Your name"></label>
+<label>Email<input name="email" type="email" required placeholder="you@example.com"></label>
+<label>ZIP code<input name="zip" required inputmode="numeric" placeholder="30601"></label>
+<label>Property type<select name="property" required><option value="">Choose one</option><option>Single-family home</option><option>Rental property</option><option>Commercial property</option><option>Farm / acreage</option><option>Other</option></select></label>
+<fieldset><legend>What services are you interested in?</legend><div class="choices">
+<label><input type="checkbox" name="services" value="Lawn maintenance">Lawn maintenance</label>
+<label><input type="checkbox" name="services" value="Mulch or pine straw">Mulch or pine straw</label>
+<label><input type="checkbox" name="services" value="Landscape installation">Landscape installation</label>
+<label><input type="checkbox" name="services" value="Shrub or hedge trimming">Shrub or hedge trimming</label>
+<label><input type="checkbox" name="services" value="Seasonal cleanup">Seasonal cleanup</label>
+<label><input type="checkbox" name="services" value="Property maintenance">Property maintenance</label>
+</div></fieldset>
+<label>Approximate property size<select name="size" required><option value="">Choose one</option><option>Small residential lot</option><option>Medium residential lot</option><option>Large residential lot</option><option>1–5 acres</option><option>More than 5 acres</option><option>Not sure</option></select></label>
+<label>Service frequency<select name="frequency"><option>One-time project</option><option>Weekly</option><option>Every two weeks</option><option>Monthly</option><option>Seasonal</option><option>Not sure yet</option></select></label>
+<label class="full">Project details<textarea name="details" rows="4" placeholder="Tell us what you'd like done, any access considerations, or other details."></textarea></label>
+<button class="btn full" type="submit">Preview quote request</button>
+</form><div id="result" class="notice" hidden aria-live="polite"></div>
+<p class="small">Demonstration only. Do not enter real personal information. This sample does not transmit or save submissions. A production version would be configured with the contractor's own inbox and privacy notice.</p></section>
+<p class="small"><a href="../index.html">← Back to LeadLatch</a> · <a href="https://github.com/KeirnanLamp/leadlatch">Public source code</a></p>
+</main>
+<script>
+document.querySelector('#quote').addEventListener('submit',e=>{
+ e.preventDefault();const fd=new FormData(e.target);const services=fd.getAll('services');if(!services.length){alert('Choose at least one service.');return;}
+ const result=document.querySelector('#result');result.hidden=false;result.innerHTML='<b>Sample request ready</b><p>Services: '+services.map(x=>x.replace(/[&<>"]/g,'')).join(', ')+'</p><p>Property: '+String(fd.get('property')).replace(/[&<>"]/g,'')+' · ZIP: '+String(fd.get('zip')).replace(/[&<>"]/g,'')+'</p><p>This is a preview only; nothing was sent.</p>';
+});
+</script></body></html>
