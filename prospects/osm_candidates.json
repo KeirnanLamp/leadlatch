@@ -1,0 +1,11 @@
+{
+  "generated_at_utc": null,
+  "location": "Athens, Georgia, USA",
+  "search_radius_meters": 30000,
+  "source": "OpenStreetMap contributors via Overpass API",
+  "license": "Open Database License (ODbL)",
+  "source_url": "https://www.openstreetmap.org/copyright",
+  "candidate_count": 0,
+  "notice": "Initial empty snapshot; the scheduled GitHub Actions job will populate candidates. Manual verification is required. This script sends no messages.",
+  "candidates": []
+}
