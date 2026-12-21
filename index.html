@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="LeadLatch helps home-service businesses collect organized quote requests from website visitors.">
+<title>LeadLatch — Turn visits into quote requests</title>
+<style>
+:root{--ink:#17251f;--muted:#66736d;--paper:#f6f8f5;--green:#176b4b;--line:#dfe6df;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{width:min(1080px,92vw);margin:auto}.nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.brand{font-weight:850;font-size:1.25rem;letter-spacing:-.04em}.brand span{color:var(--green)}a{color:inherit}
+.nav a{text-decoration:none;color:var(--muted)}.hero{padding:68px 0 56px;display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center}
+.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+h1{font-size:clamp(2.6rem,6vw,4.7rem);line-height:.99;letter-spacing:-.065em;margin:15px 0 20px}
+.lead{font-size:1.13rem;color:var(--muted)}.sub,.muted,.disclaimer{color:var(--muted);font-size:.86rem}
+.btn{display:inline-block;background:var(--green);color:white;padding:13px 19px;border-radius:10px;text-decoration:none;font-weight:750;border:0;cursor:pointer;margin-top:14px}
+.panel,.card{background:white;border:1px solid var(--line);border-radius:18px;padding:23px}.chat{display:grid;gap:12px;margin:18px 0}
+.bubble{padding:12px 14px;border-radius:13px;max-width:92%;font-size:.94rem}.bot{background:#eef4ed}.user{background:#e4f2eb;justify-self:end}
+.choices{display:flex;gap:8px;flex-wrap:wrap}.choice{border:1px solid var(--line);background:white;border-radius:99px;padding:8px 12px;cursor:pointer}
+.section{padding:55px 0}.section h2{font-size:clamp(1.8rem,4vw,2.7rem);letter-spacing:-.04em}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}.card b{display:block;margin-bottom:7px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.formgrid label{font-size:.82rem;color:var(--muted);display:grid;gap:5px}
+.formgrid input,.formgrid textarea{padding:11px;border:1px solid var(--line);border-radius:9px;font:inherit;width:100%}.wide{grid-column:1/-1}
+.note{background:#edf4e9;padding:16px;border-radius:13px}.price{font-size:2.5rem;font-weight:850}
+.footer{padding:25px 0;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+@media(max-width:780px){.hero{grid-template-columns:1fr;padding-top:40px}.cards{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}}
+</style></head>
+<body>
+<header class="wrap nav"><div class="brand">Lead<span>Latch</span></div><a href="#demo">Try the demo ↓</a></header>
+<main>
+<section class="wrap hero">
+<div><div class="eyebrow">Lead intake for home-service businesses</div>
+<h1>Make every quote request easier to handle.</h1>
+<p class="lead">LeadLatch gives cleaning, landscaping, and pressure-washing businesses a simple way to collect the details they need from new customers — before the follow-up call.</p>
+<a class="btn" href="#demo">Try the interactive demo</a><p class="sub">Early prototype. No fake reviews, unsupported AI claims, or guaranteed results.</p></div>
+<div class="panel" id="demo"><h2>Preview the customer experience</h2><p class="muted">Choose a service to start a sample quote request.</p>
+<div class="chat" id="chat"><div class="bubble bot">Hi! What kind of service are you looking for?</div>
+<div class="choices"><button class="choice" data-service="House cleaning">House cleaning</button><button class="choice" data-service="Pressure washing">Pressure washing</button><button class="choice" data-service="Landscaping">Landscaping</button></div></div>
+<div id="leadform" hidden><form id="request" class="formgrid">
+<label>Name<input name="name" required placeholder="Your name"></label><label>Email<input name="email" type="email" required placeholder="you@example.com"></label>
+<label class="wide">ZIP code<input name="zip" required inputmode="numeric" placeholder="30601"></label>
+<label class="wide">What do you need done?<textarea name="details" rows="3" required placeholder="A few details about the project"></textarea></label>
+<button class="btn wide">Create demo request</button></form><p class="disclaimer">Demo only: details stay in your browser and are not transmitted or stored.</p></div><div id="result" class="note" hidden></div></div>
+</section>
+<section class="section" style="background:white"><div class="wrap"><div class="eyebrow">Why LeadLatch</div><h2>Collect useful details from the first interaction.</h2>
+<div class="cards"><div class="card"><b>Organize the basics</b><span class="muted">Service type, location, contact details, and project notes in one structured request.</span></div>
+<div class="card"><b>Reduce back-and-forth</b><span class="muted">Give customers a clear way to explain what they need before your team follows up.</span></div>
+<div class="card"><b>Keep promises realistic</b><span class="muted">No invented prices or availability. Your business confirms estimates and appointments.</span></div></div></div></section>
+<section class="section"><div class="wrap cards"><div><div class="eyebrow">Pilot program</div><h2>Start with one simple workflow.</h2><p class="lead">We're looking for home-service businesses to test a tailored lead-intake setup. Scope and pricing are agreed before any production integration.</p></div>
+<div class="panel" style="grid-column:span 2"><div class="muted">Proposed introductory price</div><div class="price">$49 <small style="font-size:.9rem;color:#66736d;font-weight:500">/ month</small></div>
+<p class="muted">Illustrative pilot pricing only. A working delivery integration is not yet included.</p>
+<a class="btn" href="mailto:REPLACE_WITH_BUSINESS_EMAIL?subject=LeadLatch%20pilot%20demo">Request a pilot demo</a><p class="disclaimer">Replace the placeholder email with an address you control before promoting the site.</p></div></div></section>
+<section class="section" style="background:white"><div class="wrap"><div class="eyebrow">Transparent status</div><h2>A prototype, not a finished lead-delivery service.</h2>
+<p class="lead">This site demonstrates the intake experience only. It does not yet send leads to businesses, use an AI model, send texts, book appointments, or process payments. Those features require a backend, privacy safeguards, and explicit business-owner authorization.</p></div></section>
+</main>
+<footer class="wrap footer">LeadLatch · Early prototype · Public source code</footer>
+<script>
+const chat=document.querySelector('#chat'),formWrap=document.querySelector('#leadform'),result=document.querySelector('#result');let chosen='';
+document.querySelectorAll('[data-service]').forEach(button=>button.addEventListener('click',()=>{
+ chosen=button.dataset.service;
+ chat.insertAdjacentHTML('beforeend','<div class="bubble user">'+chosen+'</div><div class="bubble bot">Great. Share a few details so the business can understand your request.</div>');
+ document.querySelectorAll('[data-service]').forEach(x=>x.disabled=true);formWrap.hidden=false;
+}));
+document.querySelector('#request').addEventListener('submit',event=>{
+ event.preventDefault();const data=Object.fromEntries(new FormData(event.target));
+ const safe=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+ result.innerHTML='<b>Demo request created</b><p>Service: '+safe(chosen)+'<br>Name: '+safe(data.name)+'<br>Email: '+safe(data.email)+'<br>ZIP: '+safe(data.zip)+'<br>Details: '+safe(data.details)+'</p><p>Local preview only. Nothing was sent.</p>';
+ result.hidden=false;formWrap.hidden=true;
+});
+</script></body></html>
